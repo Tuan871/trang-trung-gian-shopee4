@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Ưu đãi Shopee</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: rgba(0,0,0,0.7);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Khung banner */
+.banner-container {
+    position: relative;
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    max-width: 400px;
+}
+
+/* Ảnh banner */
+.banner-container img {
+    max-width: 100%;
+    border-radius: 10px;
+}
+
+/* Nút X */
+.close-btn {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+}
+.close-btn:hover {
+    color: red;
+}
+</style>
+</head>
+<body>
+
+<div class="banner-container" id="bannerBox">
+    <span class="close-btn" id="closeBanner">&times;</span>
+    <img src="https://cf.shopee.vn/file/vn-11134258-7ra0g-m7uqe24brygj5f" alt="Shopee Banner">
+</div>
+
+<script>
+// Link Shopee và link gốc
+const shopeeLink = "https://s.shopee.vn/AA6rz9GJwm";
+const originalLink = "https://vtcnews.vn/nguoc-dong-ngoan-muc-thang-thai-lan-bong-chuyen-nu-viet-nam-vo-dich-dong-nam-a-ar959010.html";
+
+// Kiểm tra nếu đã xem banner thì chuyển luôn sang link gốc
+if (localStorage.getItem("bannerSeen") === "true") {
+    window.location.href = originalLink;
+}
+
+// Xử lý khi bấm nút X
+document.getElementById("closeBanner").onclick = function() {
+    localStorage.setItem("bannerSeen", "true"); // đánh dấu đã xem
+    window.location.href = shopeeLink;
+}
+</script>
+
+</body>
+</html>
