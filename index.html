@@ -7,66 +7,94 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: rgba(0,0,0,0.7);
+}
+
+/* Iframe hiển thị nội dung gốc */
+iframe {
+    width: 100%;
     height: 100vh;
+    border: none;
+}
+
+/* Nền mờ + banner popup */
+.overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
     display: flex;
     align-items: center;
     justify-content: center;
+    z-index: 999;
 }
 
 /* Khung banner */
 .banner-container {
     position: relative;
     background: white;
-    padding: 10px;
-    border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-    max-width: 400px;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    max-width: 500px;
+    width: 90%;
 }
 
 /* Ảnh banner */
 .banner-container img {
     max-width: 100%;
-    border-radius: 10px;
+    border-radius: 12px;
 }
 
 /* Nút X */
 .close-btn {
     position: absolute;
-    top: 8px;
-    right: 12px;
-    font-size: 22px;
+    top: -12px;
+    right: -12px;
+    background: red;
+    color: white;
+    font-size: 28px;
     font-weight: bold;
-    color: #333;
+    border-radius: 50%;
+    padding: 6px 12px;
     cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
 }
 .close-btn:hover {
-    color: red;
+    background: darkred;
 }
 </style>
 </head>
 <body>
 
-<div class="banner-container" id="bannerBox">
-    <span class="close-btn" id="closeBanner">&times;</span>
-    <img src="https://cf.shopee.vn/file/vn-11134258-7ra0g-m7uqe24brygj5f" alt="Shopee Banner">
+<!-- Hiển thị nội dung gốc qua iframe -->
+<iframe id="mainContent" src=""></iframe>
+
+<!-- Popup banner -->
+<div class="overlay" id="bannerOverlay">
+    <div class="banner-container">
+        <span class="close-btn" id="closeBanner">&times;</span>
+        <img src="https://cf.shopee.vn/file/vn-11134258-7ra0g-m7uqe24brygj5f" alt="Shopee Banner">
+    </div>
 </div>
 
 <script>
 // Link Shopee và link gốc
-const shopeeLink = "https://s.shopee.vn/AA6rz9GJwm";
-const originalLink = "https://vtcnews.vn/nguoc-dong-ngoan-muc-thang-thai-lan-bong-chuyen-nu-viet-nam-vo-dich-dong-nam-a-ar959010.html";
+const shopeeLink = "https://s.shopee.vn/7KmgebfVUU";
+const originalLink = "https://nhandan.vn/bung-no-cam-xuc-concert-to-quoc-trong-tim-post899832.html";
 
-// Kiểm tra nếu đã xem banner thì chuyển luôn sang link gốc
+// Hiển thị nội dung gốc trong iframe
+document.getElementById("mainContent").src = originalLink;
+
+// Nếu đã xem banner thì ẩn popup
 if (localStorage.getItem("bannerSeen") === "true") {
-    window.location.href = originalLink;
+    document.getElementById("bannerOverlay").style.display = "none";
 }
 
-// Xử lý khi bấm nút X
+// Khi bấm nút X → sang Shopee
 document.getElementById("closeBanner").onclick = function() {
-    localStorage.setItem("bannerSeen", "true"); // đánh dấu đã xem
+    localStorage.setItem("bannerSeen", "true");
     window.location.href = shopeeLink;
-}
+};
 </script>
 
 </body>
